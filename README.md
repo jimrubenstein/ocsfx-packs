@@ -56,27 +56,27 @@ done
 
 ## Theme pack format
 
-A theme pack is a `.tgz` (or `.zip`) archive containing:
+Each theme pack is a `.tgz` (or `.zip`) archive containing a self-contained theme directory:
 
 ```
-themes/<key>.yaml     Theme definition (sounds, names, descriptions)
-sounds/*.mp3          Sound files referenced by the theme
-INSTALL.md            Install instructions (optional)
+<name>/
+  <name>.yaml     Theme definition (bare filenames, no path prefixes)
+  *.mp3           Sound files referenced by the YAML
 ```
 
-The `opencode-sfx install` command handles downloading, extracting, placing sounds in the correct directory, rewriting YAML references, and clearing the theme cache.
+The `opencode-sfx install` command handles downloading, extracting, copying the theme directory to `~/.ocsfx/themes/<name>/`, and clearing the theme cache.
 
 ## Creating your own theme packs
 
-1. Create a theme YAML and gather sound files
-2. Package them:
+1. Create a directory with the theme name
+2. Add a `<name>.yaml` and sound files inside it
+3. Package it:
 
 ```bash
-mkdir -p mytheme/themes mytheme/sounds
-cp mytheme.yaml mytheme/themes/
-cp *.mp3 mytheme/sounds/
-cd mytheme && tar czf ../mytheme.tgz themes/ sounds/
+mkdir mytheme
+# Add mytheme.yaml and *.mp3 files into mytheme/
+tar czf mytheme.tgz mytheme
 ```
 
-3. Host the `.tgz` file anywhere (GitHub, S3, your own server)
-4. Install with: `opencode-sfx install <url>`
+4. Host the `.tgz` file anywhere (GitHub, S3, your own server)
+5. Install with: `opencode-sfx install <url>`
